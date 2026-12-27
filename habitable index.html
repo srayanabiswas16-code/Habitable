@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    const R=document.documentElement;
+    R.dataset.theme=localStorage.getItem('h_theme')||'cherry';
+    R.classList.toggle('dark',(localStorage.getItem('h_mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark');
+    function toggleTheme(){R.dataset.theme=R.dataset.theme==='blue'?'cherry':'blue';localStorage.setItem('h_theme',R.dataset.theme)}
+    function toggleMode(){localStorage.setItem('h_mode',R.classList.toggle('dark')?'dark':'light')}
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>habitable — Today Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: Object.fromEntries('primary on-primary emerald on-emerald sage-tint on-sage-tint sage-border forest-tint surface on-surface on-surface-muted canvas on-canvas surface-hover border completed-sage error on-error'.split(' ').map(n => [n, `rgb(var(--${n}) / <alpha-value>)`])),
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'caption': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.44px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.14px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+:root{--primary:184 15 58;--on-primary:255 255 255;--emerald:217 34 76;--on-emerald:61 0 15;--sage-tint:255 232 237;--on-sage-tint:155 12 49;--sage-border:255 184 198;--forest-tint:255 243 245;--surface:255 255 255;--on-surface:42 17 24;--on-surface-muted:122 92 100;--canvas:255 249 250;--on-canvas:42 17 24;--surface-hover:252 237 240;--border:241 218 223;--completed-sage:245 154 174;--error:161 18 18;--on-error:255 255 255;}
+[data-theme=blue]{--primary:31 111 168;--on-primary:255 255 255;--emerald:79 168 221;--on-emerald:6 38 61;--sage-tint:227 243 253;--on-sage-tint:23 86 127;--sage-border:181 221 245;--forest-tint:240 249 255;--surface:255 255 255;--on-surface:16 34 47;--on-surface-muted:85 112 127;--canvas:246 251 254;--on-canvas:16 34 47;--surface-hover:233 244 251;--border:213 232 244;--completed-sage:166 216 245;--error:186 26 26;--on-error:255 255 255;}
+.dark{--primary:255 107 135;--on-primary:43 0 9;--emerald:255 77 112;--on-emerald:43 0 9;--sage-tint:69 20 31;--on-sage-tint:255 184 198;--sage-border:122 38 56;--forest-tint:52 16 25;--surface:28 18 21;--on-surface:251 236 239;--on-surface-muted:189 156 164;--canvas:20 12 14;--on-canvas:251 236 239;--surface-hover:45 28 33;--border:67 41 47;--completed-sage:168 66 90;--error:255 138 128;--on-error:43 0 0;}
+.dark[data-theme=blue]{--primary:143 208 247;--on-primary:5 36 58;--emerald:107 189 235;--on-emerald:5 36 58;--sage-tint:18 47 69;--on-sage-tint:189 228 251;--sage-border:40 89 122;--forest-tint:15 37 54;--surface:18 27 35;--on-surface:234 245 253;--on-surface-muted:149 178 196;--canvas:11 18 24;--on-canvas:234 245 253;--surface-hover:28 43 55;--border:38 59 74;--completed-sage:63 127 168;--error:255 138 128;--on-error:43 0 0;}
+:root{color-scheme:light}.dark{color-scheme:dark}
+input:not([type=checkbox]),select{background-color:rgb(var(--surface))}
+input.bg-transparent{background-color:transparent}
+input[type=checkbox]:not(:checked){background-color:rgb(var(--surface))}
+@media (hover:none){li button.opacity-0{opacity:1}}
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .toast-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .toast-hidden {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Left Navigation Sidebar (240px fixed on desktop) -->
+    <aside class="w-full lg:w-60 shrink-0 lg:min-h-screen bg-canvas border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Wordmark -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">habitable</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <button type="button" id="nav-today" onclick="setActiveNav('today')" class="w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-sage-tint border border-sage-border text-on-sage-tint transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+              <line x1="16" x2="16" y1="2" y2="6"></line>
+              <line x1="8" x2="8" y1="2" y2="6"></line>
+              <line x1="3" x2="21" y1="10" y2="10"></line>
+              <path d="m9 16 2 2 4-4"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Today</span>
+          </button>
+
+          <button type="button" id="nav-calendar" onclick="setActiveNav('calendar')" class="w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Calendar &amp; Goals</span>
+          </button>
+
+          <button type="button" id="nav-analytics" onclick="setActiveNav('analytics')" class="w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+          </button>
+
+          <button type="button" id="nav-archive" onclick="setActiveNav('archive')" class="w-full text-left flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="5" x="2" y="3" rx="1"></rect>
+                <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
+                <path d="M10 12h4"></path>
+              </svg>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Archive</span>
+            </span>
+            <span id="nav-archive-count" class="hidden font-mono text-caption-xs px-1.5 py-0.5 rounded-sm bg-surface border border-border text-on-surface-muted tabular-nums">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Status Pill, User Profile & Reset -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-lg">
+        <!-- COMPONENT: badge-numeric -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-sage-tint border border-sage-border text-on-sage-tint tabular-nums">
+          <span class="inline-flex items-center gap-gutter-xs">
+            <svg class="w-3.5 h-3.5 shrink-0 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Active Streak</span>
+          </span>
+          <span id="sidebar-active-streak" data-design-text-token="label-sm" class="font-label text-label-sm">21d</span>
+        </span>
+
+        <div class="flex items-center gap-gutter-md pt-gutter-md border-t border-border px-gutter-xs">
+          <div class="w-8 h-8 rounded bg-surface border border-border flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface" id="user-initials">?</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate" id="user-name">Guest</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted truncate" id="user-email"></p>
+            <p class="text-label-sm"><button type="button" onclick="renameUser()" class="underline">Edit name</button> <button type="button" onclick="signOut()" class="underline ml-2">Sign out</button></p>
+          </div>
+        </div>
+
+        <button type="button" onclick="clearData()" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change font-label text-label-sm">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Clear my data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+
+      <!-- Main Workspace Header -->
+      <header class="px-gutter-xl py-gutter-lg border-b border-border flex flex-wrap items-center justify-between gap-gutter-lg bg-surface">
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <h1 id="workspace-header-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">Saturday, Dec 5, 2026</h1>
+          <!-- Segmented Toggle: Focus View / All Habits (Visible in Today view) -->
+          <div id="habit-view-tabs" role="tablist" aria-label="Habit view mode" class="inline-flex items-center p-0.5 rounded bg-canvas border border-border">
+            <button id="tab-focus" type="button" role="tab" aria-selected="false" onclick="setViewMode('focus')" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Focus View</span>
+            </button>
+            <button id="tab-all" type="button" role="tab" aria-selected="true" onclick="setViewMode('all')" class="px-gutter-md py-gutter-xs rounded-sm bg-surface border border-border font-label text-label-sm text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">All Habits</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleTheme()" class="px-gutter-md py-gutter-sm rounded border border-border text-label-md hover:bg-surface-hover">Cherry / Blue</button>
+          <button type="button" onclick="toggleMode()" class="px-gutter-md py-gutter-sm rounded border border-border text-label-md hover:bg-surface-hover">Light / Dark</button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="triggerDailyQuote()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-on-surface rounded border border-border hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-1 transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 text-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+              <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Daily Quote</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openNewHabitModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-primary text-on-primary rounded border border-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-1 transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Habit</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Today (Asymmetric 2-Pane Workspace: 60% Left / 40% Right) -->
+      <main id="view-today" class="flex-1 grid grid-cols-1 lg:grid-cols-5 pb-24">
+
+        <!-- Left Pane: Daily Habits (60% -> 3 of 5 cols) -->
+        <section aria-label="Daily Habits" class="lg:col-span-3 p-gutter-xl lg:border-r border-border flex flex-col gap-gutter-xl">
+
+          <!-- Compact Horizontal Summary Strip -->
+          <div class="p-gutter-lg rounded-md bg-canvas border border-border flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span id="completion-summary" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">0 / 0 Completed (0%)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-on-surface-muted tabular-nums">
+                <svg class="w-3.5 h-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <span id="best-streak-label" data-design-text-token="label-sm" class="font-label text-label-sm">0-Day Best Streak</span>
+              </div>
+            </div>
+            <!-- 4px Emerald Progress Bar -->
+            <div class="w-full h-1 bg-border rounded-full overflow-hidden">
+              <div id="completion-progress-bar" class="h-full bg-emerald rounded-full transition-all duration-surface-enter ease-surface-enter" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Daily Habits List -->
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Daily Habits</h2>
+              <span id="habit-filter-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">0 habits scheduled</span>
+            </div>
+
+            <ul id="habit-list" class="divide-y divide-border">
+              <!-- Populated by script -->
+            </ul>
+
+            <!-- Subtle Focus View completed toggle -->
+            <div id="focus-completed-toggle-wrap" class="hidden pt-gutter-md">
+              <button type="button" id="focus-completed-toggle-btn" onclick="toggleShowCompletedInFocus()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-border bg-canvas hover:bg-surface-hover font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                <span id="focus-completed-toggle-text">Show 0 completed</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Pane: Weekly & Monthly Goals Calendar (40% -> 2 of 5 cols) -->
+        <section aria-label="Calendar and Goals" class="lg:col-span-2 p-gutter-xl flex flex-col gap-gutter-xl bg-surface">
+
+          <!-- Calendar Header -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="calendar-month-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">December 2026</h2>
+                <div class="flex items-center gap-gutter-xs">
+                  <!-- COMPONENT: button-icon -->
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous period" onclick="shiftCalendarPeriod(-1)" class="inline-flex items-center justify-center w-7 h-7 bg-surface text-on-surface-muted rounded border border-border hover:bg-surface-hover hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                  </button>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next period" onclick="shiftCalendarPeriod(1)" class="inline-flex items-center justify-center w-7 h-7 bg-surface text-on-surface-muted rounded border border-border hover:bg-surface-hover hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </button>
+                  <button id="calendar-today-pill" type="button" onclick="jumpToToday()" class="hidden px-gutter-sm py-1 rounded-full bg-sage-tint border border-sage-border font-label text-label-sm text-on-sage-tint hover:bg-forest-tint transition-colors duration-state-change ease-state-change">
+                    Today
+                  </button>
+                </div>
+              </div>
+
+              <!-- Segmented Switch: Week / Month -->
+              <div role="tablist" aria-label="Calendar range" class="inline-flex items-center p-0.5 rounded bg-canvas border border-border">
+                <button id="cal-tab-week" type="button" role="tab" aria-selected="false" onclick="setCalendarMode('week')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Week</span>
+                </button>
+                <button id="cal-tab-month" type="button" role="tab" aria-selected="true" onclick="setCalendarMode('month')" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-border font-label text-label-sm text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Month</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="rounded-md border border-border overflow-hidden bg-surface">
+              <div class="grid grid-cols-7 border-b border-border bg-canvas">
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Mo</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Tu</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">We</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Th</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Fr</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Sa</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Su</div>
+              </div>
+              <div id="calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-border">
+                <!-- Calendar cells rendered via JS -->
+              </div>
+            </div>
+
+            <!-- Subtle Legend for 5px indicator dots -->
+            <div class="flex flex-wrap items-center gap-gutter-lg text-on-surface-muted">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-[5px] h-[5px] rounded-full bg-emerald"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Weekly Goal</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-[5px] h-[5px] rounded-full bg-primary"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Monthly Milestone</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-[5px] h-[5px] rounded-full bg-completed-sage"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Goals for Selected Date -->
+          <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-border">
+            <div class="flex items-center justify-between">
+              <h3 id="active-goals-heading" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Active Goals for Dec 5</h3>
+              <span id="active-goals-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">0 goals</span>
+            </div>
+
+            <ul id="goal-list" class="divide-y divide-border border border-border rounded-md bg-surface">
+              <!-- Goal items rendered via JS -->
+            </ul>
+
+            <!-- Inline + Add goal input row -->
+            <form onsubmit="addGoal(event)" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md border border-border bg-canvas focus-within:border-emerald focus-within:bg-surface transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4 text-on-surface-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+              <input id="new-goal-input" type="text" placeholder="Add goal for Dec 5..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+              <select id="new-goal-scope" aria-label="Goal scope" class="bg-surface border border-border rounded-sm py-0.5 pl-gutter-sm pr-6 font-label text-label-sm text-on-surface-muted focus:ring-emerald focus:border-emerald">
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+              </select>
+            </form>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- VIEW 2: Calendar & Goals (Expanded Planner) -->
+      <main id="view-calendar" class="hidden flex-1 p-gutter-xl pb-24">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl">
+          <!-- Left: Full Calendar -->
+          <section class="xl:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="planner-month-title" class="font-headline text-headline-md text-on-surface tabular-nums">December 2026</h2>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" aria-label="Previous month" onclick="shiftCalendarPeriod(-1, 'month')" class="inline-flex items-center justify-center w-7 h-7 bg-surface text-on-surface-muted rounded border border-border hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+                  </button>
+                  <button type="button" aria-label="Next month" onclick="shiftCalendarPeriod(1, 'month')" class="inline-flex items-center justify-center w-7 h-7 bg-surface text-on-surface-muted rounded border border-border hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                  </button>
+                  <button id="planner-today-pill" type="button" onclick="jumpToToday()" class="hidden px-gutter-sm py-1 rounded-full bg-sage-tint border border-sage-border font-label text-label-sm text-on-sage-tint hover:bg-forest-tint transition-colors duration-state-change ease-state-change">
+                    Today
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-md border border-border overflow-hidden bg-surface">
+              <div class="grid grid-cols-7 border-b border-border bg-canvas">
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Mo</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Tu</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">We</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Th</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Fr</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Sa</div>
+                <div class="py-gutter-sm text-center font-label text-label-sm text-on-surface-muted">Su</div>
+              </div>
+              <div id="planner-calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-border">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg text-on-surface-muted">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-[5px] h-[5px] rounded-full bg-emerald"></span>
+                <span class="font-label text-label-sm">Weekly Goal</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-[5px] h-[5px] rounded-full bg-primary"></span>
+                <span class="font-label text-label-sm">Monthly Milestone</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-block w-[5px] h-[5px] rounded-full bg-completed-sage"></span>
+                <span class="font-label text-label-sm">Completed</span>
+              </div>
+            </div>
+
+            <!-- Quick Add Goal for Selected Date -->
+            <div class="p-gutter-lg rounded-md bg-canvas border border-border flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 id="planner-quick-add-heading" class="font-title text-title-sm text-on-surface">Add Goal for Dec 5</h3>
+                <span class="font-label text-label-sm text-on-surface-muted">Press Enter to save</span>
+              </div>
+              <form onsubmit="addGoalFromPlanner(event)" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md border border-border bg-surface focus-within:border-emerald transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4 text-on-surface-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                <input id="planner-goal-input" type="text" placeholder="New goal or milestone..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+                <select id="planner-goal-scope" aria-label="Goal scope" class="bg-canvas border border-border rounded-sm py-0.5 pl-gutter-sm pr-6 font-label text-label-sm text-on-surface-muted focus:ring-emerald focus:border-emerald">
+                  <option value="Weekly">Weekly</option>
+                  <option value="Monthly">Monthly</option>
+                </select>
+              </form>
+            </div>
+          </section>
+
+          <!-- Right: Grouped Weekly & Monthly Goals -->
+          <section class="xl:col-span-7 flex flex-col gap-gutter-xl" id="planner-grouped-goals">
+            <!-- Rendered via JS -->
+          </section>
+        </div>
+      </main>
+
+      <!-- VIEW 3: Analytics -->
+      <main id="view-analytics" class="hidden flex-1 p-gutter-xl pb-24 flex flex-col gap-gutter-xl">
+        <!-- Summary Stats Row -->
+        <div id="analytics-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- 12-Week Consistency Heatmap -->
+        <section class="p-gutter-xl rounded-md bg-surface border border-border flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">12-Week Consistency Heatmap</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Daily habit completion intensity across the last 84 days</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-muted">
+              <span>Less</span>
+              <span class="w-3 h-3 rounded-sm bg-canvas border border-border"></span>
+              <span class="w-3 h-3 rounded-sm bg-sage-tint border border-sage-border"></span>
+              <span class="w-3 h-3 rounded-sm bg-completed-sage"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald"></span>
+              <span class="w-3 h-3 rounded-sm bg-primary"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <div id="analytics-heatmap" class="inline-flex flex-col gap-gutter-sm min-w-max">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Per-Habit Completion Rates & Streaks -->
+        <section class="p-gutter-xl rounded-md bg-surface border border-border flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Habit Breakdown (Last 30 Days)</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Completion rate, current streak, and longest recorded streak per habit</p>
+            </div>
+          </div>
+          <div id="analytics-habit-bars" class="divide-y divide-border">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW 4: Archive -->
+      <main id="view-archive" class="hidden flex-1 p-gutter-xl pb-24 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md max-w-3xl">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Archived Habits</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Restore any habit to bring it back to your active daily list with its history intact.</p>
+            </div>
+            <span id="archive-count-label" class="font-label text-label-sm text-on-surface-muted tabular-nums">0 archived</span>
+          </div>
+          <ul id="archive-list" class="divide-y divide-border border border-border rounded-md bg-surface">
+            <!-- Rendered via JS -->
+          </ul>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Bottom-Right Motivational Quote Pop-Up (Toast) -->
+  <!-- COMPONENT: toast-success -->
+  <div id="quote-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" onmouseenter="pauseQuoteToastTimer()" onmouseleave="resumeQuoteToastTimer()" class="toast-hidden fixed bottom-6 right-6 z-40 flex items-start gap-gutter-md max-w-sm p-gutter-lg bg-surface border border-border rounded-md shadow-sm transition-all duration-surface-enter ease-surface-enter">
+    <div class="mt-0.5 w-5 h-5 rounded-full bg-sage-tint border border-sage-border flex items-center justify-center shrink-0 text-emerald">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+    </div>
+    <div class="flex-1 min-w-0">
+      <p id="quote-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+        Success is the sum of small efforts, repeated day in and day out.
+      </p>
+      <p id="quote-author" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-gutter-xs">
+        — Robert Collier
+      </p>
+    </div>
+    <button type="button" aria-label="Dismiss quote" onclick="dismissQuoteToast()" class="text-on-surface-muted hover:text-on-surface p-0.5 rounded-sm transition-colors duration-state-change ease-state-change">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    </button>
+  </div>
+
+  <div id="auth" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-canvas">
+    <form onsubmit="signIn(event)" class="w-full max-w-sm flex flex-col gap-3 p-6 rounded-lg border border-border bg-surface">
+      <h2 class="text-headline-lg">Sign in to habitable</h2>
+      <input id="auth-name" required maxlength="40" placeholder="Your name" autocomplete="name" class="rounded border-border">
+      <input id="auth-email" required type="email" placeholder="Email" autocomplete="email" class="rounded border-border">
+      <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+      <p id="auth-error" role="alert" class="text-error text-label-md"></p>
+      <button class="py-2 rounded bg-primary text-on-primary font-semibold">Continue</button>
+    </form>
+  </div>
+
+  <!-- New Habit Modal -->
+  <div id="new-habit-modal" onclick="handleModalBackdropClick(event)" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/50">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="event.stopPropagation()" class="w-full max-w-md bg-surface border border-border rounded-lg shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">New Habit</h2>
+        <button type="button" aria-label="Close modal" onclick="closeNewHabitModal()" class="text-on-surface-muted hover:text-on-surface p-1 rounded-sm transition-colors duration-state-change ease-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <form onsubmit="createHabit(event)" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="habit-title-input" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Habit title</label>
+          <input id="habit-title-input" type="text" required placeholder="e.g., Write 500 words before noon" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-emerald focus:ring-emerald">
+          <p id="habit-title-error" class="hidden font-label text-label-sm text-error">Please enter a habit title.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="habit-category-input" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Category</label>
+            <select id="habit-category-input" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-emerald focus:ring-emerald">
+              <option value="Health">Health</option>
+              <option value="Deep Work">Deep Work</option>
+              <option value="Reading">Reading</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="habit-freq-input" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Target Frequency</label>
+            <select id="habit-freq-input" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-emerald focus:ring-emerald">
+              <option value="Daily">Daily</option>
+              <option value="Weekdays">Weekdays</option>
+              <option value="3x / Week">3x / Week</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+          <button type="button" onclick="closeNewHabitModal()" class="px-gutter-md py-gutter-sm rounded border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change ease-state-change">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded border border-primary bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-state-change ease-state-change">Create Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & CURATED QUOTES
+    // =========================================================================
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem("habitable_user")); } catch (e) {}
+    const STORAGE_KEY = "habitable_v2:" + (user ? user.email : "guest");
+    const NOW = new Date();
+    const TODAY_ISO = [NOW.getFullYear(), String(NOW.getMonth() + 1).padStart(2, "0"), String(NOW.getDate()).padStart(2, "0")].join("-");
+
+    const QUOTES = [
+      { text: "You do not rise to the level of your goals. You fall to the level of your systems.", author: "James Clear" },
+      { text: "How we spend our days is, of course, how we spend our lives.", author: "Annie Dillard" },
+      { text: "Success is the sum of small efforts, repeated day in and day out.", author: "Robert Collier" },
+      { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Will Durant" },
+      { text: "Waste no more time arguing about what a good man should be. Be one.", author: "Marcus Aurelius" },
+      { text: "Every action you take is a vote for the type of person you wish to become.", author: "James Clear" },
+      { text: "It is not that we have a short time to live, but that we waste a lot of it.", author: "Seneca" },
+      { text: "Clarity about what matters provides clarity about what does not.", author: "Cal Newport" },
+      { text: "First say to yourself what you would be; and then do what you have to do.", author: "Epictetus" },
+      { text: "The chains of habit are too light to be felt until they are too heavy to be broken.", author: "Samuel Johnson" },
+      { text: "Amateurs sit and wait for inspiration, the rest of us just get up and go to work.", author: "Stephen King" },
+      { text: "Small disciplines repeated with consistency every day lead to great achievements gained slowly over time.", author: "John C. Maxwell" },
+      { text: "Concentrate every minute like a Roman—on doing what's in front of you with precise and genuine seriousness.", author: "Marcus Aurelius" },
+      { text: "What you do today is important because you are exchanging a day of your life for it.", author: "Hugh Mulligan" },
+      { text: "The secret of your future is hidden in your daily routine.", author: "Mike Murdock" },
+      { text: "Motivation is what gets you started. Habit is what keeps you going.", author: "Jim Ryun" },
+      { text: "Order your soul. Reduce your wants. Live in the present hour.", author: "Augustine of Hippo" },
+      { text: "Focus is a matter of deciding what things you're not going to do.", author: "John Carmack" },
+      { text: "Nothing is less productive than to make more efficient what should not be done at all.", author: "Peter Drucker" },
+      { text: "To do two things at once is to do neither.", author: "Publilius Syrus" }
+    ];
+
+    // =========================================================================
+    // DATE UTILITIES (Local-safe YYYY-MM-DD)
+    // =========================================================================
+    function parseISODate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toISODate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(iso, delta) {
+      const dt = parseISODate(iso);
+      dt.setDate(dt.getDate() + delta);
+      return toISODate(dt);
+    }
+
+    function formatHeaderDate(iso) {
+      const dt = parseISODate(iso);
+      return dt.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    function formatShortMonthDay(iso) {
+      const dt = parseISODate(iso);
+      return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    function getMondayOfWeek(iso) {
+      const dt = parseISODate(iso);
+      const dayOfWeek = (dt.getDay() + 6) % 7; // Mon=0 .. Sun=6
+      dt.setDate(dt.getDate() - dayOfWeek);
+      return toISODate(dt);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // SEED DATA GENERATOR
+    // =========================================================================
+    function createSeedState() {
+      return {
+        activeNav: "today",
+        viewMode: "all",
+        showCompletedInFocus: false,
+        calendarMode: "month",
+        selectedDate: TODAY_ISO,
+        viewYear: NOW.getFullYear(),
+        viewMonth: NOW.getMonth(),
+        habits: [],
+        goals: []
+      };
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seed = createSeedState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.habits) || !Array.isArray(parsed.goals)) {
+          throw new Error("Invalid state shape");
+        }
+        return Object.assign(parsed, { selectedDate: TODAY_ISO, viewYear: NOW.getFullYear(), viewMonth: NOW.getMonth() });
+      } catch (err) {
+        const seed = createSeedState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    function clearData() {
+      if (!confirm("Delete all your habits and goals on this device?")) return;
+      state = createSeedState();
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // STREAK & ANALYTICS ENGINE
+    // =========================================================================
+    function getHabitStreak(habit, refIso) {
+      const completions = habit.completions || {};
+      let cursor = completions[refIso] ? refIso : addDays(refIso, -1);
+      let streak = 0;
+      while (completions[cursor]) {
+        streak++;
+        cursor = addDays(cursor, -1);
+      }
+      return streak;
+    }
+
+    function getHabitLongestStreak(habit) {
+      const dates = Object.keys(habit.completions || {}).filter(d => habit.completions[d]).sort();
+      if (dates.length === 0) return 0;
+      let longest = 1;
+      let current = 1;
+      for (let i = 1; i < dates.length; i++) {
+        if (addDays(dates[i - 1], 1) === dates[i]) {
+          current++;
+          if (current > longest) longest = current;
+        } else {
+          current = 1;
+        }
+      }
+      return longest;
+    }
+
+    function getBestActiveStreak(refIso) {
+      const active = state.habits.filter(h => !h.archived);
+      if (active.length === 0) return 0;
+      return Math.max(...active.map(h => getHabitStreak(h, refIso)));
+    }
+
+    // =========================================================================
+    // NAVIGATION & HEADER
+    // =========================================================================
+    function setActiveNav(nav) {
+      state.activeNav = nav;
+      saveState();
+      renderAll();
+    }
+
+    function renderNavigation() {
+      const navIds = ["today", "calendar", "analytics", "archive"];
+      navIds.forEach(id => {
+        const btn = document.getElementById(`nav-${id}`);
+        const isActive = state.activeNav === id;
+        btn.className = isActive
+          ? "w-full text-left flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-sage-tint border border-sage-border text-on-sage-tint transition-colors duration-state-change ease-state-change"
+          : "w-full text-left flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded border border-transparent text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change ease-state-change";
+      });
+
+      const archivedCount = state.habits.filter(h => h.archived).length;
+      const badge = document.getElementById("nav-archive-count");
+      if (archivedCount > 0) {
+        badge.textContent = archivedCount;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      // Toggle main views
+      document.getElementById("view-today").classList.toggle("hidden", state.activeNav !== "today");
+      document.getElementById("view-calendar").classList.toggle("hidden", state.activeNav !== "calendar");
+      document.getElementById("view-analytics").classList.toggle("hidden", state.activeNav !== "analytics");
+      document.getElementById("view-archive").classList.toggle("hidden", state.activeNav !== "archive");
+
+      // Header title & view tabs
+      const headerTitle = document.getElementById("workspace-header-title");
+      const habitTabs = document.getElementById("habit-view-tabs");
+      if (state.activeNav === "today") {
+        headerTitle.textContent = formatHeaderDate(state.selectedDate);
+        habitTabs.classList.remove("hidden");
+      } else if (state.activeNav === "calendar") {
+        headerTitle.textContent = "Calendar & Goals";
+        habitTabs.classList.add("hidden");
+      } else if (state.activeNav === "analytics") {
+        headerTitle.textContent = "Consistency Analytics";
+        habitTabs.classList.add("hidden");
+      } else {
+        headerTitle.textContent = "Habit Archive";
+        habitTabs.classList.add("hidden");
+      }
+
+      // Sidebar active streak pill
+      document.getElementById("sidebar-active-streak").textContent = `${getBestActiveStreak(TODAY_ISO)}d`;
+    }
+
+    // =========================================================================
+    // DAILY HABITS (LEFT PANE)
+    // =========================================================================
+    function renderHabits() {
+      const list = document.getElementById("habit-list");
+      const activeHabits = state.habits.filter(h => !h.archived);
+      const dateKey = state.selectedDate;
+
+      const isDone = h => Boolean(h.completions && h.completions[dateKey]);
+      const completedHabits = activeHabits.filter(isDone);
+      const incompleteHabits = activeHabits.filter(h => !isDone(h));
+
+      const completedCount = completedHabits.length;
+      const totalCount = activeHabits.length;
+      const pct = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+      const bestStreak = getBestActiveStreak(dateKey);
+
+      document.getElementById("completion-summary").textContent = `${completedCount} / ${totalCount} Completed (${pct}%)`;
+      document.getElementById("completion-progress-bar").style.width = `${pct}%`;
+      document.getElementById("best-streak-label").textContent = `${bestStreak}-Day Best Streak`;
+
+      // Update Focus / All segmented tabs
+      const tabFocus = document.getElementById("tab-focus");
+      const tabAll = document.getElementById("tab-all");
+      if (state.viewMode === "focus") {
+        tabFocus.className = "px-gutter-md py-gutter-xs rounded-sm bg-surface border border-border font-label text-label-sm text-on-surface transition-colors duration-state-change ease-state-change";
+        tabFocus.setAttribute("aria-selected", "true");
+        tabAll.className = "px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change";
+        tabAll.setAttribute("aria-selected", "false");
+      } else {
+        tabAll.className = "px-gutter-md py-gutter-xs rounded-sm bg-surface border border-border font-label text-label-sm text-on-surface transition-colors duration-state-change ease-state-change";
+        tabAll.setAttribute("aria-selected", "true");
+        tabFocus.className = "px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change";
+        tabFocus.setAttribute("aria-selected", "false");
+      }
+
+      let visible = activeHabits;
+      const toggleWrap = document.getElementById("focus-completed-toggle-wrap");
+      const toggleText = document.getElementById("focus-completed-toggle-text");
+
+      if (state.viewMode === "focus") {
+        visible = state.showCompletedInFocus ? [...incompleteHabits, ...completedHabits] : incompleteHabits;
+        document.getElementById("habit-filter-label").textContent = `${incompleteHabits.length} remaining`;
+        if (completedCount > 0) {
+          toggleWrap.classList.remove("hidden");
+          toggleText.textContent = state.showCompletedInFocus
+            ? `Hide ${completedCount} completed`
+            : `Show ${completedCount} completed`;
+        } else {
+          toggleWrap.classList.add("hidden");
+        }
+      } else {
+        toggleWrap.classList.add("hidden");
+        document.getElementById("habit-filter-label").textContent = `${totalCount} habits scheduled`;
+      }
+
+      if (totalCount === 0) {
+        list.innerHTML = `<li class="py-gutter-xl text-center font-body text-body-sm text-on-surface-muted">No active habits yet. Click "+ New Habit" to add one.</li>`;
+        return;
+      }
+
+      if (visible.length === 0) {
+        list.innerHTML = `<li class="py-gutter-xl text-center font-body text-body-sm text-on-surface-muted">All daily habits completed for ${formatShortMonthDay(dateKey)}.</li>`;
+        return;
+      }
+
+      list.innerHTML = visible.map(h => {
+        const done = isDone(h);
+        const streak = getHabitStreak(h, dateKey);
+        return `
+          <li onclick="toggleHabit(${h.id})" class="group flex items-center justify-between gap-gutter-md py-gutter-md px-gutter-xs hover:bg-canvas cursor-pointer transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1 select-none">
+              <input
+                type="checkbox"
+                aria-label="Mark ${escapeHTML(h.title)} as completed"
+                ${done ? "checked" : ""}
+                onclick="event.stopPropagation()"
+                onchange="toggleHabit(${h.id})"
+                class="w-4 h-4 rounded-sm border-border text-emerald focus:ring-emerald focus:ring-offset-0 cursor-pointer shrink-0"
+              >
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate ${done ? "text-on-surface-muted line-through" : "text-on-surface"}">${escapeHTML(h.title)}</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-canvas border border-border font-label text-label-sm text-on-surface-muted">${escapeHTML(h.category)}</span>
+              <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-on-surface-muted w-20 text-right">${escapeHTML(h.frequency)}</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums w-9 text-right px-1.5 py-0.5 rounded-sm transition-colors duration-state-change ease-state-change ${done ? "bg-sage-tint text-primary font-semibold" : "text-on-surface-muted"}">${streak}d</span>
+              <button
+                type="button"
+                aria-label="Archive ${escapeHTML(h.title)}"
+                title="Archive habit"
+                onclick="event.stopPropagation(); archiveHabit(${h.id})"
+                class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded-sm text-on-surface-muted hover:text-error hover:bg-surface-hover transition-all duration-state-change ease-state-change"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="5" x="2" y="3" rx="1"></rect>
+                  <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
+                  <path d="M10 12h4"></path>
+                </svg>
+              </button>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function toggleHabit(id) {
+      const h = state.habits.find(item => item.id === id);
+      if (!h) return;
+      if (!h.completions) h.completions = {};
+      const dateKey = state.selectedDate;
+      const wasDone = Boolean(h.completions[dateKey]);
+      if (wasDone) {
+        delete h.completions[dateKey];
+      } else {
+        h.completions[dateKey] = true;
+        triggerQuoteToast(true);
+      }
+      saveState();
+      renderHabits();
+      renderNavigation();
+      if (state.activeNav === "analytics") renderAnalytics();
+    }
+
+    function archiveHabit(id) {
+      const h = state.habits.find(item => item.id === id);
+      if (!h) return;
+      h.archived = true;
+      saveState();
+      renderAll();
+    }
+
+    function restoreHabit(id) {
+      const h = state.habits.find(item => item.id === id);
+      if (!h) return;
+      h.archived = false;
+      saveState();
+      renderAll();
+    }
+
+    function deleteHabitPermanently(id) {
+      state.habits = state.habits.filter(item => item.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      saveState();
+      renderHabits();
+    }
+
+    function toggleShowCompletedInFocus() {
+      state.showCompletedInFocus = !state.showCompletedInFocus;
+      saveState();
+      renderHabits();
+    }
+
+    // =========================================================================
+    // CALENDAR & GOALS (RIGHT PANE + EXPANDED PLANNER)
+    // =========================================================================
+    function getGoalDotsForDate(iso) {
+      const dayGoals = state.goals.filter(g => g.date === iso);
+      if (dayGoals.length === 0) return [];
+      const allCompleted = dayGoals.every(g => g.completed);
+      if (allCompleted) return ["completed"];
+      const dots = [];
+      if (dayGoals.some(g => g.scope === "Weekly")) dots.push("weekly");
+      if (dayGoals.some(g => g.scope === "Monthly")) dots.push("monthly");
+      return dots;
+    }
+
+    function renderDayCell(iso, dayNum, isMuted, isSelected) {
+      const dots = getGoalDotsForDate(iso);
+      const isToday = iso === TODAY_ISO;
+      const dotMarkup = dots.map(type => {
+        const color = type === "weekly" ? "bg-emerald" : type === "monthly" ? "bg-primary" : "bg-completed-sage";
+        return `<span class="inline-block w-[5px] h-[5px] rounded-full ${color}"></span>`;
+      }).join("");
+
+      return `
+        <button
+          type="button"
+          onclick="selectDate('${iso}')"
+          class="h-12 p-gutter-xs flex flex-col items-center justify-between transition-colors duration-state-change ease-state-change ${
+            isSelected
+              ? "bg-sage-tint ring-1 ring-inset ring-emerald text-on-sage-tint"
+              : isMuted
+                ? "bg-canvas/50 text-on-surface-muted/60 hover:bg-surface-hover"
+                : "bg-surface text-on-surface hover:bg-surface-hover"
+          }"
+        >
+          <span class="font-label text-label-sm tabular-nums ${isSelected ? "font-semibold" : ""} ${isToday && !isSelected ? "underline decoration-emerald underline-offset-2 font-semibold text-primary" : ""}">${dayNum}</span>
+          <span class="flex items-center gap-0.5 h-2">${dotMarkup}</span>
+        </button>
+      `;
+    }
+
+    function buildMonthGridHTML(year, month) {
+      const firstOfMonth = new Date(year, month, 1);
+      const firstDayOffset = (firstOfMonth.getDay() + 6) % 7; // Mon=0..Sun=6
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const cells = [];
+
+      // Leading days from previous month
+      for (let i = firstDayOffset - 1; i >= 0; i--) {
+        const dt = new Date(year, month, -i);
+        const iso = toISODate(dt);
+        cells.push(renderDayCell(iso, dt.getDate(), true, iso === state.selectedDate));
+      }
+
+      // Current month days
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const iso = toISODate(dt);
+        cells.push(renderDayCell(iso, d, false, iso === state.selectedDate));
+      }
+
+      // Trailing days to complete 7-col rows
+      const totalRendered = firstDayOffset + daysInMonth;
+      const remainder = (7 - (totalRendered % 7)) % 7;
+      for (let i = 1; i <= remainder; i++) {
+        const dt = new Date(year, month + 1, i);
+        const iso = toISODate(dt);
+        cells.push(renderDayCell(iso, dt.getDate(), true, iso === state.selectedDate));
+      }
+
+      return cells.join("");
+    }
+
+    function buildWeekGridHTML(anchorIso) {
+      const mondayIso = getMondayOfWeek(anchorIso);
+      const cells = [];
+      for (let i = 0; i < 7; i++) {
+        const iso = addDays(mondayIso, i);
+        const dt = parseISODate(iso);
+        const isMuted = dt.getMonth() !== state.viewMonth || dt.getFullYear() !== state.viewYear;
+        cells.push(renderDayCell(iso, dt.getDate(), isMuted, iso === state.selectedDate));
+      }
+      return cells.join("");
+    }
+
+    function renderCalendar() {
+      const titleDate = new Date(state.viewYear, state.viewMonth, 1);
+      const monthName = titleDate.toLocaleString("en-US", { month: "long", year: "numeric" });
+      document.getElementById("calendar-month-title").textContent = monthName;
+
+      // Today pill visibility
+      const isDefaultPeriod = state.viewYear === NOW.getFullYear() && state.viewMonth === NOW.getMonth() && state.selectedDate === TODAY_ISO;
+      document.getElementById("calendar-today-pill").classList.toggle("hidden", isDefaultPeriod);
+
+      // Update Week / Month switch UI
+      const w = document.getElementById("cal-tab-week");
+      const m = document.getElementById("cal-tab-month");
+      if (state.calendarMode === "week") {
+        w.className = "px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-border font-label text-label-sm text-on-surface transition-colors duration-state-change ease-state-change";
+        w.setAttribute("aria-selected", "true");
+        m.className = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change";
+        m.setAttribute("aria-selected", "false");
+      } else {
+        m.className = "px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-border font-label text-label-sm text-on-surface transition-colors duration-state-change ease-state-change";
+        m.setAttribute("aria-selected", "true");
+        w.className = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change";
+        w.setAttribute("aria-selected", "false");
+      }
+
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = state.calendarMode === "week"
+        ? buildWeekGridHTML(state.selectedDate)
+        : buildMonthGridHTML(state.viewYear, state.viewMonth);
+    }
+
+    function selectDate(iso) {
+      state.selectedDate = iso;
+      const dt = parseISODate(iso);
+      state.viewYear = dt.getFullYear();
+      state.viewMonth = dt.getMonth();
+      saveState();
+      renderAll();
+    }
+
+    function shiftCalendarPeriod(delta, forceMode) {
+      const mode = forceMode || state.calendarMode;
+      if (mode === "week") {
+        const nextIso = addDays(state.selectedDate, delta * 7);
+        state.selectedDate = nextIso;
+        const dt = parseISODate(nextIso);
+        state.viewYear = dt.getFullYear();
+        state.viewMonth = dt.getMonth();
+      } else {
+        const dt = new Date(state.viewYear, state.viewMonth + delta, 1);
+        state.viewYear = dt.getFullYear();
+        state.viewMonth = dt.getMonth();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function jumpToToday() {
+      state.selectedDate = TODAY_ISO;
+      state.viewYear = NOW.getFullYear();
+      state.viewMonth = NOW.getMonth();
+      saveState();
+      renderAll();
+    }
+
+    function setCalendarMode(mode) {
+      state.calendarMode = mode;
+      saveState();
+      renderCalendar();
+    }
+
+    function renderGoals() {
+      const shortDate = formatShortMonthDay(state.selectedDate);
+      document.getElementById("active-goals-heading").textContent = `Active Goals for ${shortDate}`;
+      document.getElementById("new-goal-input").placeholder = `Add goal for ${shortDate}...`;
+
+      const list = document.getElementById("goal-list");
+      const dayGoals = state.goals.filter(g => g.date === state.selectedDate);
+      document.getElementById("active-goals-count").textContent = `${dayGoals.length} ${dayGoals.length === 1 ? "goal" : "goals"}`;
+
+      if (dayGoals.length === 0) {
+        list.innerHTML = `<li class="px-gutter-md py-gutter-lg text-center font-body text-body-sm text-on-surface-muted">No goals scheduled for ${shortDate}. Add one below.</li>`;
+        return;
+      }
+
+      list.innerHTML = dayGoals.map(g => renderGoalRowHTML(g)).join("");
+    }
+
+    function renderGoalRowHTML(g) {
+      const badgeClass = g.scope === "Weekly"
+        ? "bg-sage-tint border border-sage-border text-on-sage-tint"
+        : "bg-forest-tint border border-primary/20 text-primary";
+      return `
+        <li class="group flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm hover:bg-canvas transition-colors duration-state-change ease-state-change">
+          <label class="flex items-center gap-gutter-sm min-w-0 flex-1 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              ${g.completed ? "checked" : ""}
+              onchange="toggleGoal(${g.id})"
+              class="w-4 h-4 rounded-sm border-border text-emerald focus:ring-emerald focus:ring-offset-0 cursor-pointer shrink-0"
+            >
+            <span data-design-text-token="body-sm" class="font-body text-body-sm truncate ${g.completed ? "text-on-surface-muted line-through" : "text-on-surface"}">${escapeHTML(g.title)}</span>
+          </label>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm font-label text-label-sm ${badgeClass}">${escapeHTML(g.scope)}</span>
+            <button
+              type="button"
+              aria-label="Delete goal ${escapeHTML(g.title)}"
+              title="Delete goal"
+              onclick="deleteGoal(${g.id})"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded-sm text-on-surface-muted hover:text-error hover:bg-surface-hover transition-all duration-state-change ease-state-change"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+          </div>
+        </li>
+      `;
+    }
+
+    function toggleGoal(id) {
+      const g = state.goals.find(item => item.id === id);
+      if (!g) return;
+      g.completed = !g.completed;
+      if (g.completed) {
+        triggerQuoteToast(true);
+      }
+      saveState();
+      renderCalendar();
+      renderGoals();
+      if (state.activeNav === "calendar") renderCalendarPlannerView();
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(item => item.id !== id);
+      saveState();
+      renderCalendar();
+      renderGoals();
+      if (state.activeNav === "calendar") renderCalendarPlannerView();
+    }
+
+    function addGoal(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-goal-input");
+      const scope = document.getElementById("new-goal-scope").value;
+      const val = input.value.trim();
+      if (!val) return;
+      state.goals.push({
+        id: Date.now(),
+        date: state.selectedDate,
+        title: val,
+        scope,
+        completed: false
+      });
+      input.value = "";
+      saveState();
+      renderCalendar();
+      renderGoals();
+    }
+
+    function addGoalFromPlanner(e) {
+      e.preventDefault();
+      const input = document.getElementById("planner-goal-input");
+      const scope = document.getElementById("planner-goal-scope").value;
+      const val = input.value.trim();
+      if (!val) return;
+      state.goals.push({
+        id: Date.now(),
+        date: state.selectedDate,
+        title: val,
+        scope,
+        completed: false
+      });
+      input.value = "";
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // EXPANDED CALENDAR & GOALS VIEW
+    // =========================================================================
+    function renderCalendarPlannerView() {
+      const titleDate = new Date(state.viewYear, state.viewMonth, 1);
+      const monthName = titleDate.toLocaleString("en-US", { month: "long", year: "numeric" });
+      document.getElementById("planner-month-title").textContent = monthName;
+      document.getElementById("planner-calendar-grid").innerHTML = buildMonthGridHTML(state.viewYear, state.viewMonth);
+
+      const isDefaultPeriod = state.viewYear === NOW.getFullYear() && state.viewMonth === NOW.getMonth() && state.selectedDate === TODAY_ISO;
+      document.getElementById("planner-today-pill").classList.toggle("hidden", isDefaultPeriod);
+
+      const shortDate = formatShortMonthDay(state.selectedDate);
+      document.getElementById("planner-quick-add-heading").textContent = `Add Goal for ${shortDate}`;
+
+      const container = document.getElementById("planner-grouped-goals");
+      const monthPrefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, "0")}`;
+      const monthGoals = state.goals
+        .filter(g => g.date.startsWith(monthPrefix))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      const monthlyMilestones = monthGoals.filter(g => g.scope === "Monthly");
+      const weeklyGoals = monthGoals.filter(g => g.scope === "Weekly");
+
+      // Group weekly goals by Monday of their week
+      const weekBuckets = {};
+      weeklyGoals.forEach(g => {
+        const mon = getMondayOfWeek(g.date);
+        if (!weekBuckets[mon]) weekBuckets[mon] = [];
+        weekBuckets[mon].push(g);
+      });
+      const weekKeys = Object.keys(weekBuckets).sort();
+
+      let html = `
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+            <h3 class="font-headline text-headline-md text-on-surface">Monthly Milestones (${monthName})</h3>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${monthlyMilestones.filter(g => g.completed).length} / ${monthlyMilestones.length} done</span>
+          </div>
+          ${monthlyMilestones.length === 0
+            ? `<p class="font-body text-body-sm text-on-surface-muted py-gutter-sm">No monthly milestones scheduled in ${monthName}.</p>`
+            : `<ul class="divide-y divide-border border border-border rounded-md bg-surface">${monthlyMilestones.map(g => renderPlannerGoalRow(g)).join("")}</ul>`
+          }
+        </div>
+      `;
+
+      html += `
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+            <h3 class="font-headline text-headline-md text-on-surface">Weekly Goals by Week</h3>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${weeklyGoals.filter(g => g.completed).length} / ${weeklyGoals.length} done</span>
+          </div>
+          ${weekKeys.length === 0
+            ? `<p class="font-body text-body-sm text-on-surface-muted py-gutter-sm">No weekly goals scheduled in ${monthName}.</p>`
+            : weekKeys.map(mon => {
+                const sun = addDays(mon, 6);
+                return `
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Week of ${formatShortMonthDay(mon)} – ${formatShortMonthDay(sun)}</span>
+                    <ul class="divide-y divide-border border border-border rounded-md bg-surface">
+                      ${weekBuckets[mon].map(g => renderPlannerGoalRow(g)).join("")}
+                    </ul>
+                  </div>
+                `;
+              }).join("")
+          }
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderPlannerGoalRow(g) {
+      const badgeClass = g.scope === "Weekly"
+        ? "bg-sage-tint border border-sage-border text-on-sage-tint"
+        : "bg-forest-tint border border-primary/20 text-primary";
+      return `
+        <li class="group flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm hover:bg-canvas transition-colors duration-state-change ease-state-change">
+          <label class="flex items-center gap-gutter-sm min-w-0 flex-1 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              ${g.completed ? "checked" : ""}
+              onchange="toggleGoal(${g.id})"
+              class="w-4 h-4 rounded-sm border-border text-emerald focus:ring-emerald focus:ring-offset-0 cursor-pointer shrink-0"
+            >
+            <span class="font-body text-body-sm truncate ${g.completed ? "text-on-surface-muted line-through" : "text-on-surface"}">${escapeHTML(g.title)}</span>
+          </label>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" onclick="selectDate('${g.date}')" class="font-mono text-mono-sm text-on-surface-muted hover:text-primary transition-colors">${formatShortMonthDay(g.date)}</button>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm font-label text-label-sm ${badgeClass}">${escapeHTML(g.scope)}</span>
+            <button
+              type="button"
+              aria-label="Delete goal"
+              onclick="deleteGoal(${g.id})"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded-sm text-on-surface-muted hover:text-error hover:bg-surface-hover transition-all duration-state-change ease-state-change"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+          </div>
+        </li>
+      `;
+    }
+
+    // =========================================================================
+    // ANALYTICS VIEW
+    // =========================================================================
+    function renderAnalytics() {
+      const activeHabits = state.habits.filter(h => !h.archived);
+      const totalHabits = activeHabits.length;
+
+      // 30-day completion rate
+      let totalPossible30 = totalHabits * 30;
+      let totalDone30 = 0;
+      for (let i = 0; i < 30; i++) {
+        const iso = addDays(TODAY_ISO, -i);
+        activeHabits.forEach(h => {
+          if (h.completions && h.completions[iso]) totalDone30++;
+        });
+      }
+      const rate30 = totalPossible30 === 0 ? 0 : Math.round((totalDone30 / totalPossible30) * 100);
+      const bestCurrent = getBestActiveStreak(TODAY_ISO);
+      const longestAllTime = totalHabits === 0 ? 0 : Math.max(...activeHabits.map(h => getHabitLongestStreak(h)));
+      const completedGoalsCount = state.goals.filter(g => g.completed).length;
+
+      document.getElementById("analytics-summary-cards").innerHTML = `
+        <div class="p-gutter-lg rounded-md bg-canvas border border-border flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">30-Day Completion Rate</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums">${rate30}%</span>
+          <span class="font-label text-label-sm text-primary tabular-nums">${totalDone30} / ${totalPossible30} check-ins</span>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-canvas border border-border flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">Current Best Streak</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums">${bestCurrent} days</span>
+          <span class="font-label text-label-sm text-on-surface-muted">Across ${totalHabits} active habits</span>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-canvas border border-border flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">Longest Recorded Streak</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums">${longestAllTime} days</span>
+          <span class="font-label text-label-sm text-on-surface-muted">Personal best</span>
+        </div>
+        <div class="p-gutter-lg rounded-md bg-canvas border border-border flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">Goals Completed</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums">${completedGoalsCount} / ${state.goals.length}</span>
+          <span class="font-label text-label-sm text-on-surface-muted">Weekly &amp; monthly targets</span>
+        </div>
+      `;
+
+      // 12-Week (84-day) GitHub-style Heatmap ending on TODAY_ISO's week Sunday
+      const currentWeekMonday = getMondayOfWeek(TODAY_ISO);
+      const startMonday = addDays(currentWeekMonday, -11 * 7);
+      const dayLabels = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
+      let weekColsHTML = "";
+      for (let w = 0; w < 12; w++) {
+        let cellsHTML = "";
+        for (let d = 0; d < 7; d++) {
+          const iso = addDays(startMonday, w * 7 + d);
+          const isFuture = iso > TODAY_ISO;
+          let count = 0;
+          if (!isFuture) {
+            activeHabits.forEach(h => {
+              if (h.completions && h.completions[iso]) count++;
+            });
+          }
+          const ratio = totalHabits === 0 ? 0 : count / totalHabits;
+          let colorClass = "bg-canvas border border-border";
+          if (isFuture) {
+            colorClass = "bg-canvas/40 border border-border/50 opacity-50";
+          } else if (ratio === 1) {
+            colorClass = "bg-primary border border-primary";
+          } else if (ratio >= 0.66) {
+            colorClass = "bg-emerald border border-emerald";
+          } else if (ratio >= 0.33) {
+            colorClass = "bg-completed-sage border border-completed-sage";
+          } else if (ratio > 0) {
+            colorClass = "bg-sage-tint border border-sage-border";
+          }
+          const title = isFuture ? `${iso}: Upcoming` : `${iso}: ${count}/${totalHabits} completed`;
+          cellsHTML += `<div title="${title}" class="w-4 h-4 rounded-sm ${colorClass}"></div>`;
+        }
+        weekColsHTML += `<div class="flex flex-col gap-1">${cellsHTML}</div>`;
+      }
+
+      const dayColLabels = dayLabels.map(lbl => `<div class="h-4 flex items-center font-mono text-caption-xs text-on-surface-muted pr-1">${lbl}</div>`).join("");
+      document.getElementById("analytics-heatmap").innerHTML = `
+        <div class="flex items-start gap-gutter-sm">
+          <div class="flex flex-col gap-1">${dayColLabels}</div>
+          <div class="flex gap-1.5">${weekColsHTML}</div>
+        </div>
+      `;
+
+      // Per-habit completion bars
+      const barsEl = document.getElementById("analytics-habit-bars");
+      if (activeHabits.length === 0) {
+        barsEl.innerHTML = `<p class="py-gutter-lg font-body text-body-sm text-on-surface-muted">No active habits to analyze.</p>`;
+        return;
+      }
+
+      barsEl.innerHTML = activeHabits.map(h => {
+        let done30 = 0;
+        for (let i = 0; i < 30; i++) {
+          if (h.completions && h.completions[addDays(TODAY_ISO, -i)]) done30++;
+        }
+        const pct = Math.round((done30 / 30) * 100);
+        const curStreak = getHabitStreak(h, TODAY_ISO);
+        const maxStreak = getHabitLongestStreak(h);
+
+        return `
+          <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="min-w-0 sm:w-1/3">
+              <p class="font-body text-body-md text-on-surface truncate">${escapeHTML(h.title)}</p>
+              <span class="font-label text-label-sm text-on-surface-muted">${escapeHTML(h.category)} · ${escapeHTML(h.frequency)}</span>
+            </div>
+            <div class="flex-1 flex items-center gap-gutter-md">
+              <div class="flex-1 h-2 bg-canvas border border-border rounded-full overflow-hidden">
+                <div class="h-full bg-emerald rounded-full transition-all duration-surface-enter" style="width: ${pct}%;"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10 text-right">${pct}%</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg shrink-0 font-label text-label-sm tabular-nums">
+              <span class="text-on-surface-muted">Current: <strong class="text-primary font-semibold">${curStreak}d</strong></span>
+              <span class="text-on-surface-muted">Longest: <strong class="text-on-surface font-semibold">${maxStreak}d</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // ARCHIVE VIEW
+    // =========================================================================
+    function renderArchive() {
+      const archived = state.habits.filter(h => h.archived);
+      document.getElementById("archive-count-label").textContent = `${archived.length} archived`;
+      const list = document.getElementById("archive-list");
+
+      if (archived.length === 0) {
+        list.innerHTML = `<li class="px-gutter-lg py-gutter-xl text-center font-body text-body-sm text-on-surface-muted">No archived habits. Hover over any habit in the Today view to archive it.</li>`;
+        return;
+      }
+
+      list.innerHTML = archived.map(h => `
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-canvas transition-colors duration-state-change ease-state-change">
+          <div class="min-w-0">
+            <p class="font-body text-body-md text-on-surface truncate">${escapeHTML(h.title)}</p>
+            <p class="font-label text-label-sm text-on-surface-muted">${escapeHTML(h.category)} · ${escapeHTML(h.frequency)}</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" onclick="restoreHabit(${h.id})" class="px-gutter-md py-gutter-xs rounded border border-sage-border bg-sage-tint text-on-sage-tint font-label text-label-sm hover:bg-forest-tint transition-colors duration-state-change ease-state-change">
+              Restore
+            </button>
+            <button type="button" onclick="deleteHabitPermanently(${h.id})" class="px-gutter-sm py-gutter-xs rounded border border-border bg-surface text-on-surface-muted hover:text-error hover:bg-surface-hover font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              Delete
+            </button>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    // =========================================================================
+    // MOTIVATIONAL QUOTE TOAST SYSTEM
+    // =========================================================================
+    let lastQuoteIndex = -1;
+    let quoteToastTimeout = null;
+    let quoteToastVisible = false;
+
+    function pickNextQuote() {
+      let nextIdx = Math.floor(Math.random() * QUOTES.length);
+      if (QUOTES.length > 1 && nextIdx === lastQuoteIndex) {
+        nextIdx = (nextIdx + 1) % QUOTES.length;
+      }
+      lastQuoteIndex = nextIdx;
+      return QUOTES[nextIdx];
+    }
+
+    function triggerQuoteToast(forceFresh = true) {
+      if (forceFresh || !quoteToastVisible) {
+        const q = pickNextQuote();
+        document.getElementById("quote-text").textContent = q.text;
+        document.getElementById("quote-author").textContent = `— ${q.author}`;
+      }
+      const toast = document.getElementById("quote-toast");
+      toast.classList.remove("toast-hidden");
+      toast.classList.add("toast-visible");
+      quoteToastVisible = true;
+      startQuoteToastTimer();
+    }
+
+    function triggerDailyQuote() {
+      // Cycles to a fresh quote whether visible or hidden
+      triggerQuoteToast(true);
+    }
+
+    function startQuoteToastTimer() {
+      clearTimeout(quoteToastTimeout);
+      quoteToastTimeout = setTimeout(() => {
+        dismissQuoteToast();
+      }, 5000);
+    }
+
+    function pauseQuoteToastTimer() {
+      clearTimeout(quoteToastTimeout);
+    }
+
+    function resumeQuoteToastTimer() {
+      if (quoteToastVisible) {
+        startQuoteToastTimer();
+      }
+    }
+
+    function dismissQuoteToast() {
+      clearTimeout(quoteToastTimeout);
+      const toast = document.getElementById("quote-toast");
+      toast.classList.remove("toast-visible");
+      toast.classList.add("toast-hidden");
+      quoteToastVisible = false;
+    }
+
+    // =========================================================================
+    // NEW HABIT MODAL
+    // =========================================================================
+    function openNewHabitModal() {
+      document.getElementById("habit-title-error").classList.add("hidden");
+      document.getElementById("new-habit-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("habit-title-input").focus(), 10);
+    }
+
+    function closeNewHabitModal() {
+      document.getElementById("new-habit-modal").classList.add("hidden");
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target === document.getElementById("new-habit-modal")) {
+        closeNewHabitModal();
+      }
+    }
+
+    function createHabit(e) {
+      e.preventDefault();
+      const titleEl = document.getElementById("habit-title-input");
+      const errorEl = document.getElementById("habit-title-error");
+      const title = titleEl.value.trim();
+      if (!title) {
+        errorEl.classList.remove("hidden");
+        titleEl.focus();
+        return;
+      }
+      errorEl.classList.add("hidden");
+      const category = document.getElementById("habit-category-input").value;
+      const frequency = document.getElementById("habit-freq-input").value;
+
+      state.habits.unshift({
+        id: Date.now(),
+        title,
+        category,
+        frequency,
+        archived: false,
+        completions: {}
+      });
+
+      titleEl.value = "";
+      saveState();
+      closeNewHabitModal();
+      renderAll();
+    }
+
+    // Global Escape key listener for modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("new-habit-modal");
+        if (!modal.classList.contains("hidden")) {
+          closeNewHabitModal();
+        }
+      }
+    });
+
+    // =========================================================================
+    // MASTER RENDER
+    // =========================================================================
+    function renderAll() {
+      renderNavigation();
+      renderHabits();
+      renderCalendar();
+      renderGoals();
+      if (state.activeNav === "calendar") renderCalendarPlannerView();
+      if (state.activeNav === "analytics") renderAnalytics();
+      if (state.activeNav === "archive") renderArchive();
+    }
+
+    function showUser() {
+      document.getElementById("user-name").textContent = user ? user.name : "Guest";
+      document.getElementById("user-email").textContent = user ? user.email : "";
+      document.getElementById("user-initials").textContent = user ? user.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() : "?";
+      document.getElementById("auth").classList.toggle("hidden", !!user);
+    }
+    async function signIn(e) {
+      e.preventDefault();
+      const error = document.getElementById("auth-error");
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      if (!name) { error.textContent = "Enter your name."; return; }
+      if (location.protocol !== "file:") {
+        const token = new FormData(e.target).get("cf-turnstile-response");
+        if (!token) { error.textContent = "Wait for the Cloudflare check to finish."; return; }
+        try {
+          const res = await fetch("/api/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
+          if (!res.ok) throw new Error();
+        } catch (err) {
+          error.textContent = "Verification failed. Try again.";
+          if (window.turnstile) turnstile.reset();
+          return;
+        }
+      }
+      localStorage.setItem("habitable_user", JSON.stringify({ name, email }));
+      location.reload();
+    }
+    function renameUser() {
+      const name = (prompt("Your name", user.name) || "").trim().slice(0, 40);
+      if (!name) return;
+      user.name = name;
+      localStorage.setItem("habitable_user", JSON.stringify(user));
+      showUser();
+    }
+    function signOut() {
+      localStorage.removeItem("habitable_user");
+      location.reload();
+    }
+
+    showUser();
+    renderAll();
+  </script>
+</body>
+</html>
