@@ -106,12 +106,9 @@ Built with curiosity, caffeine, stubbornness, and a slightly unreasonable commit
 Thanks for checking out habitable!
 
 ---
-
-\<p align="center">
-
-###  habitable
+##  Made with ❤️
+-srayanabiswas16
 
 
 
-\</p>
 
